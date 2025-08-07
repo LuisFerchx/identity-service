@@ -1,0 +1,3573 @@
+{
+    "openapi": "3.0.3",
+    "info": {
+        "title": "Identity Service API",
+        "version": "1.0.0",
+        "description": "API para gestión de identidades, usuarios, empresas y direcciones"
+    },
+    "paths": {
+        "/api/addresses/": {
+            "get": {
+                "operationId": "addresses_list",
+                "description": "Obtiene una lista paginada de todas las direcciones",
+                "summary": "Listar direcciones",
+                "tags": [
+                    "addresses"
+                ],
+                "security": [
+                    {
+                        "jwtAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/Address"
+                                    }
+                                },
+                                "examples": {
+                                    "AddressExample": {
+                                        "value": [
+                                            {
+                                                "street": "Calle Mayor 123",
+                                                "city": "Madrid",
+                                                "state": "Madrid",
+                                                "postal_code": "28001",
+                                                "country": "ES",
+                                                "address_type": "HOME"
+                                            }
+                                        ],
+                                        "summary": "Address Example"
+                                    }
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            },
+            "post": {
+                "operationId": "addresses_create",
+                "description": "Crea una nueva dirección en el sistema",
+                "summary": "Crear dirección",
+                "tags": [
+                    "addresses"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AddressRequest"
+                            },
+                            "examples": {
+                                "AddressExample": {
+                                    "value": {
+                                        "street": "Calle Mayor 123",
+                                        "city": "Madrid",
+                                        "state": "Madrid",
+                                        "postal_code": "28001",
+                                        "country": "ES",
+                                        "address_type": "HOME"
+                                    },
+                                    "summary": "Address Example"
+                                }
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AddressRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AddressRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "jwtAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "201": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Address"
+                                },
+                                "examples": {
+                                    "AddressExample": {
+                                        "value": {
+                                            "street": "Calle Mayor 123",
+                                            "city": "Madrid",
+                                            "state": "Madrid",
+                                            "postal_code": "28001",
+                                            "country": "ES",
+                                            "address_type": "HOME"
+                                        },
+                                        "summary": "Address Example"
+                                    }
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/addresses/{id}/": {
+            "get": {
+                "operationId": "addresses_retrieve",
+                "description": "Obtiene los detalles de una dirección específica por su ID",
+                "summary": "Obtener dirección",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "description": "A unique integer value identifying this address.",
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "addresses"
+                ],
+                "security": [
+                    {
+                        "jwtAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Address"
+                                },
+                                "examples": {
+                                    "AddressExample": {
+                                        "value": {
+                                            "street": "Calle Mayor 123",
+                                            "city": "Madrid",
+                                            "state": "Madrid",
+                                            "postal_code": "28001",
+                                            "country": "ES",
+                                            "address_type": "HOME"
+                                        },
+                                        "summary": "Address Example"
+                                    }
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            },
+            "put": {
+                "operationId": "addresses_update",
+                "description": "Actualiza completamente la información de una dirección",
+                "summary": "Actualizar dirección",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "description": "A unique integer value identifying this address.",
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "addresses"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AddressRequest"
+                            },
+                            "examples": {
+                                "AddressExample": {
+                                    "value": {
+                                        "street": "Calle Mayor 123",
+                                        "city": "Madrid",
+                                        "state": "Madrid",
+                                        "postal_code": "28001",
+                                        "country": "ES",
+                                        "address_type": "HOME"
+                                    },
+                                    "summary": "Address Example"
+                                }
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AddressRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AddressRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "jwtAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Address"
+                                },
+                                "examples": {
+                                    "AddressExample": {
+                                        "value": {
+                                            "street": "Calle Mayor 123",
+                                            "city": "Madrid",
+                                            "state": "Madrid",
+                                            "postal_code": "28001",
+                                            "country": "ES",
+                                            "address_type": "HOME"
+                                        },
+                                        "summary": "Address Example"
+                                    }
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            },
+            "patch": {
+                "operationId": "addresses_partial_update",
+                "description": "Actualiza parcialmente la información de una dirección",
+                "summary": "Actualizar dirección parcialmente",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "description": "A unique integer value identifying this address.",
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "addresses"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PatchedAddressRequest"
+                            },
+                            "examples": {
+                                "AddressExample": {
+                                    "value": {
+                                        "street": "Calle Mayor 123",
+                                        "city": "Madrid",
+                                        "state": "Madrid",
+                                        "postal_code": "28001",
+                                        "country": "ES",
+                                        "address_type": "HOME"
+                                    },
+                                    "summary": "Address Example"
+                                }
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PatchedAddressRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PatchedAddressRequest"
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "jwtAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Address"
+                                },
+                                "examples": {
+                                    "AddressExample": {
+                                        "value": {
+                                            "street": "Calle Mayor 123",
+                                            "city": "Madrid",
+                                            "state": "Madrid",
+                                            "postal_code": "28001",
+                                            "country": "ES",
+                                            "address_type": "HOME"
+                                        },
+                                        "summary": "Address Example"
+                                    }
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            },
+            "delete": {
+                "operationId": "addresses_destroy",
+                "description": "Elimina una dirección del sistema",
+                "summary": "Eliminar dirección",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "description": "A unique integer value identifying this address.",
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "addresses"
+                ],
+                "security": [
+                    {
+                        "jwtAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No response body"
+                    }
+                }
+            }
+        },
+        "/api/attributes/": {
+            "get": {
+                "operationId": "attributes_list",
+                "description": "Obtiene una lista paginada de todos los atributos",
+                "summary": "Listar atributos",
+                "tags": [
+                    "attributes"
+                ],
+                "security": [
+                    {
+                        "jwtAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/Attribute"
+                                    }
+                                },
+                                "examples": {
+                                    "AttributeExample": {
+                                        "value": [
+                                            {
+                                                "name": "preference_language",
+                                                "value": "es",
+                                                "attribute_type": "USER_PREFERENCE"
+                                            }
+                                        ],
+                                        "summary": "Attribute Example"
+                                    }
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            },
+            "post": {
+                "operationId": "attributes_create",
+                "description": "Crea un nuevo atributo en el sistema",
+                "summary": "Crear atributo",
+                "tags": [
+                    "attributes"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AttributeRequest"
+                            },
+                            "examples": {
+                                "AttributeExample": {
+                                    "value": {
+                                        "name": "preference_language",
+                                        "value": "es",
+                                        "attribute_type": "USER_PREFERENCE"
+                                    },
+                                    "summary": "Attribute Example"
+                                }
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AttributeRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AttributeRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "jwtAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "201": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Attribute"
+                                },
+                                "examples": {
+                                    "AttributeExample": {
+                                        "value": {
+                                            "name": "preference_language",
+                                            "value": "es",
+                                            "attribute_type": "USER_PREFERENCE"
+                                        },
+                                        "summary": "Attribute Example"
+                                    }
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/attributes/{id}/": {
+            "get": {
+                "operationId": "attributes_retrieve",
+                "description": "Obtiene los detalles de un atributo específico por su ID",
+                "summary": "Obtener atributo",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "description": "A unique integer value identifying this attribute.",
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "attributes"
+                ],
+                "security": [
+                    {
+                        "jwtAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Attribute"
+                                },
+                                "examples": {
+                                    "AttributeExample": {
+                                        "value": {
+                                            "name": "preference_language",
+                                            "value": "es",
+                                            "attribute_type": "USER_PREFERENCE"
+                                        },
+                                        "summary": "Attribute Example"
+                                    }
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            },
+            "put": {
+                "operationId": "attributes_update",
+                "description": "Actualiza completamente la información de un atributo",
+                "summary": "Actualizar atributo",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "description": "A unique integer value identifying this attribute.",
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "attributes"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AttributeRequest"
+                            },
+                            "examples": {
+                                "AttributeExample": {
+                                    "value": {
+                                        "name": "preference_language",
+                                        "value": "es",
+                                        "attribute_type": "USER_PREFERENCE"
+                                    },
+                                    "summary": "Attribute Example"
+                                }
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AttributeRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AttributeRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "jwtAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Attribute"
+                                },
+                                "examples": {
+                                    "AttributeExample": {
+                                        "value": {
+                                            "name": "preference_language",
+                                            "value": "es",
+                                            "attribute_type": "USER_PREFERENCE"
+                                        },
+                                        "summary": "Attribute Example"
+                                    }
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            },
+            "patch": {
+                "operationId": "attributes_partial_update",
+                "description": "Actualiza parcialmente la información de un atributo",
+                "summary": "Actualizar atributo parcialmente",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "description": "A unique integer value identifying this attribute.",
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "attributes"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PatchedAttributeRequest"
+                            },
+                            "examples": {
+                                "AttributeExample": {
+                                    "value": {
+                                        "name": "preference_language",
+                                        "value": "es",
+                                        "attribute_type": "USER_PREFERENCE"
+                                    },
+                                    "summary": "Attribute Example"
+                                }
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PatchedAttributeRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PatchedAttributeRequest"
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "jwtAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Attribute"
+                                },
+                                "examples": {
+                                    "AttributeExample": {
+                                        "value": {
+                                            "name": "preference_language",
+                                            "value": "es",
+                                            "attribute_type": "USER_PREFERENCE"
+                                        },
+                                        "summary": "Attribute Example"
+                                    }
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            },
+            "delete": {
+                "operationId": "attributes_destroy",
+                "description": "Elimina un atributo del sistema",
+                "summary": "Eliminar atributo",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "description": "A unique integer value identifying this attribute.",
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "attributes"
+                ],
+                "security": [
+                    {
+                        "jwtAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No response body"
+                    }
+                }
+            }
+        },
+        "/api/auth/login/": {
+            "post": {
+                "operationId": "auth_login_create",
+                "description": "Autentica un usuario con username/email y contraseña, retornando tokens JWT",
+                "summary": "Iniciar sesión",
+                "tags": [
+                    "authentication"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/LoginRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/LoginRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/LoginRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "jwtAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    },
+                    {}
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "description": "Autenticación exitosa",
+                                    "type": "object",
+                                    "properties": {
+                                        "access": {
+                                            "type": "string",
+                                            "description": "Token de acceso JWT"
+                                        },
+                                        "refresh": {
+                                            "type": "string",
+                                            "description": "Token de refresh JWT"
+                                        },
+                                        "user": {
+                                            "type": "object",
+                                            "properties": {
+                                                "id": {
+                                                    "type": "integer"
+                                                },
+                                                "username": {
+                                                    "type": "string"
+                                                },
+                                                "email": {
+                                                    "type": "string"
+                                                },
+                                                "first_name": {
+                                                    "type": "string"
+                                                },
+                                                "last_name": {
+                                                    "type": "string"
+                                                }
+                                            }
+                                        }
+                                    }
+                                },
+                                "examples": {
+                                    "LoginExitoso": {
+                                        "value": {
+                                            "access": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9...",
+                                            "refresh": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9...",
+                                            "user": {
+                                                "id": 1,
+                                                "username": "usuario_ejemplo",
+                                                "email": "usuario@ejemplo.com",
+                                                "first_name": "Usuario",
+                                                "last_name": "Ejemplo"
+                                            }
+                                        },
+                                        "summary": "Login Exitoso"
+                                    }
+                                }
+                            }
+                        },
+                        "description": ""
+                    },
+                    "400": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "description": "Credenciales inválidas"
+                                },
+                                "examples": {
+                                    "CredencialesInválidas": {
+                                        "value": {
+                                            "detail": "Credenciales inválidas. Verifica tu usuario/email y contraseña."
+                                        },
+                                        "summary": "Credenciales Inválidas"
+                                    }
+                                }
+                            }
+                        },
+                        "description": ""
+                    },
+                    "401": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "description": "Usuario desactivado"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/auth/password/change/": {
+            "post": {
+                "operationId": "auth_password_change_create",
+                "description": "Permite a un usuario autenticado cambiar su contraseña",
+                "summary": "Cambiar contraseña",
+                "tags": [
+                    "authentication"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PasswordChangeRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PasswordChangeRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PasswordChangeRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "jwtAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "description": "Contraseña cambiada exitosamente"
+                                },
+                                "examples": {
+                                    "CambioExitoso": {
+                                        "value": {
+                                            "detail": "Contraseña cambiada exitosamente"
+                                        },
+                                        "summary": "Cambio Exitoso"
+                                    }
+                                }
+                            }
+                        },
+                        "description": ""
+                    },
+                    "400": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "description": "Datos inválidos o contraseña actual incorrecta"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/auth/profile/": {
+            "get": {
+                "operationId": "auth_profile_retrieve",
+                "description": "Retorna la información del perfil del usuario autenticado",
+                "summary": "Obtener perfil de usuario",
+                "tags": [
+                    "authentication"
+                ],
+                "security": [
+                    {
+                        "jwtAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/UserProfile"
+                                }
+                            }
+                        },
+                        "description": ""
+                    },
+                    "401": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "description": "No autenticado"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            },
+            "put": {
+                "operationId": "auth_profile_update",
+                "description": "Permite al usuario autenticado actualizar su información de perfil",
+                "summary": "Actualizar perfil de usuario",
+                "tags": [
+                    "authentication"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/UserProfileRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/UserProfileRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/UserProfileRequest"
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "jwtAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/UserProfile"
+                                }
+                            }
+                        },
+                        "description": ""
+                    },
+                    "400": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "description": "Datos inválidos"
+                                }
+                            }
+                        },
+                        "description": ""
+                    },
+                    "401": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "description": "No autenticado"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/auth/register/": {
+            "post": {
+                "operationId": "auth_register_create",
+                "description": "Crea un nuevo usuario con validación de contraseña y retorna tokens JWT",
+                "summary": "Registrar usuario",
+                "tags": [
+                    "authentication"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/RegisterRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/RegisterRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/RegisterRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "jwtAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    },
+                    {}
+                ],
+                "responses": {
+                    "201": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "description": "Usuario creado exitosamente",
+                                    "type": "object",
+                                    "properties": {
+                                        "access": {
+                                            "type": "string",
+                                            "description": "Token de acceso JWT"
+                                        },
+                                        "refresh": {
+                                            "type": "string",
+                                            "description": "Token de refresh JWT"
+                                        },
+                                        "user": {
+                                            "type": "object",
+                                            "properties": {
+                                                "id": {
+                                                    "type": "integer"
+                                                },
+                                                "username": {
+                                                    "type": "string"
+                                                },
+                                                "email": {
+                                                    "type": "string"
+                                                },
+                                                "first_name": {
+                                                    "type": "string"
+                                                },
+                                                "last_name": {
+                                                    "type": "string"
+                                                }
+                                            }
+                                        }
+                                    }
+                                },
+                                "examples": {
+                                    "RegistroExitoso": {
+                                        "value": {
+                                            "access": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9...",
+                                            "refresh": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9...",
+                                            "user": {
+                                                "id": 2,
+                                                "username": "nuevo_usuario",
+                                                "email": "nuevo@ejemplo.com",
+                                                "first_name": "Nuevo",
+                                                "last_name": "Usuario"
+                                            }
+                                        },
+                                        "summary": "Registro Exitoso"
+                                    }
+                                }
+                            }
+                        },
+                        "description": ""
+                    },
+                    "400": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "description": "Datos inválidos o usuario ya existe"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/auth/token/refresh/": {
+            "post": {
+                "operationId": "auth_token_refresh_create",
+                "description": "Renueva el token de acceso usando el token de refresh",
+                "summary": "Renovar token de acceso",
+                "tags": [
+                    "authentication"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/RefreshTokenRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/RefreshTokenRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/RefreshTokenRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "description": "Token renovado exitosamente",
+                                    "type": "object",
+                                    "properties": {
+                                        "access": {
+                                            "type": "string",
+                                            "description": "Nuevo token de acceso JWT"
+                                        }
+                                    }
+                                },
+                                "examples": {
+                                    "RenovaciónExitosa": {
+                                        "value": {
+                                            "access": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9..."
+                                        },
+                                        "summary": "Renovación Exitosa"
+                                    }
+                                }
+                            }
+                        },
+                        "description": ""
+                    },
+                    "401": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "description": "Token de refresh inválido o expirado"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/companies/": {
+            "get": {
+                "operationId": "companies_list",
+                "description": "Obtiene una lista paginada de todas las empresas",
+                "summary": "Listar empresas",
+                "tags": [
+                    "companies"
+                ],
+                "security": [
+                    {
+                        "jwtAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/CompanyList"
+                                    }
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            },
+            "post": {
+                "operationId": "companies_create",
+                "description": "Crea una nueva empresa en el sistema junto con su información de Party",
+                "summary": "Crear empresa",
+                "tags": [
+                    "companies"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CompanyRequest"
+                            },
+                            "examples": {
+                                "CompanyExample": {
+                                    "value": {
+                                        "name": "Empresa Ejemplo S.L.",
+                                        "party": {
+                                            "code": "C001",
+                                            "first_name": "",
+                                            "last_name": "",
+                                            "document_type": "CIF",
+                                            "document_number": "B12345678",
+                                            "date_of_birth": null,
+                                            "place_of_birth": "",
+                                            "nationality": "ES",
+                                            "gender": "",
+                                            "marital_status": "",
+                                            "type": "COMPANY",
+                                            "origin": "INTERNAL"
+                                        }
+                                    },
+                                    "summary": "Company Example"
+                                }
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CompanyRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CompanyRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "jwtAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "201": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Company"
+                                },
+                                "examples": {
+                                    "CompanyExample": {
+                                        "value": {
+                                            "name": "Empresa Ejemplo S.L.",
+                                            "party": {
+                                                "code": "C001",
+                                                "first_name": "",
+                                                "last_name": "",
+                                                "document_type": "CIF",
+                                                "document_number": "B12345678",
+                                                "date_of_birth": null,
+                                                "place_of_birth": "",
+                                                "nationality": "ES",
+                                                "gender": "",
+                                                "marital_status": "",
+                                                "type": "COMPANY",
+                                                "origin": "INTERNAL"
+                                            }
+                                        },
+                                        "summary": "Company Example"
+                                    }
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/companies/{id}/": {
+            "get": {
+                "operationId": "companies_retrieve",
+                "description": "Obtiene los detalles de una empresa específica por su ID",
+                "summary": "Obtener empresa",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "description": "A unique integer value identifying this company.",
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "companies"
+                ],
+                "security": [
+                    {
+                        "jwtAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Company"
+                                },
+                                "examples": {
+                                    "CompanyExample": {
+                                        "value": {
+                                            "name": "Empresa Ejemplo S.L.",
+                                            "party": {
+                                                "code": "C001",
+                                                "first_name": "",
+                                                "last_name": "",
+                                                "document_type": "CIF",
+                                                "document_number": "B12345678",
+                                                "date_of_birth": null,
+                                                "place_of_birth": "",
+                                                "nationality": "ES",
+                                                "gender": "",
+                                                "marital_status": "",
+                                                "type": "COMPANY",
+                                                "origin": "INTERNAL"
+                                            }
+                                        },
+                                        "summary": "Company Example"
+                                    }
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            },
+            "put": {
+                "operationId": "companies_update",
+                "description": "Actualiza completamente la información de una empresa y su Party asociado",
+                "summary": "Actualizar empresa",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "description": "A unique integer value identifying this company.",
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "companies"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CompanyRequest"
+                            },
+                            "examples": {
+                                "CompanyExample": {
+                                    "value": {
+                                        "name": "Empresa Ejemplo S.L.",
+                                        "party": {
+                                            "code": "C001",
+                                            "first_name": "",
+                                            "last_name": "",
+                                            "document_type": "CIF",
+                                            "document_number": "B12345678",
+                                            "date_of_birth": null,
+                                            "place_of_birth": "",
+                                            "nationality": "ES",
+                                            "gender": "",
+                                            "marital_status": "",
+                                            "type": "COMPANY",
+                                            "origin": "INTERNAL"
+                                        }
+                                    },
+                                    "summary": "Company Example"
+                                }
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CompanyRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CompanyRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "jwtAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Company"
+                                },
+                                "examples": {
+                                    "CompanyExample": {
+                                        "value": {
+                                            "name": "Empresa Ejemplo S.L.",
+                                            "party": {
+                                                "code": "C001",
+                                                "first_name": "",
+                                                "last_name": "",
+                                                "document_type": "CIF",
+                                                "document_number": "B12345678",
+                                                "date_of_birth": null,
+                                                "place_of_birth": "",
+                                                "nationality": "ES",
+                                                "gender": "",
+                                                "marital_status": "",
+                                                "type": "COMPANY",
+                                                "origin": "INTERNAL"
+                                            }
+                                        },
+                                        "summary": "Company Example"
+                                    }
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            },
+            "patch": {
+                "operationId": "companies_partial_update",
+                "description": "Actualiza parcialmente la información de una empresa y su Party asociado",
+                "summary": "Actualizar empresa parcialmente",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "description": "A unique integer value identifying this company.",
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "companies"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PatchedCompanyRequest"
+                            },
+                            "examples": {
+                                "CompanyExample": {
+                                    "value": {
+                                        "name": "Empresa Ejemplo S.L.",
+                                        "party": {
+                                            "code": "C001",
+                                            "first_name": "",
+                                            "last_name": "",
+                                            "document_type": "CIF",
+                                            "document_number": "B12345678",
+                                            "date_of_birth": null,
+                                            "place_of_birth": "",
+                                            "nationality": "ES",
+                                            "gender": "",
+                                            "marital_status": "",
+                                            "type": "COMPANY",
+                                            "origin": "INTERNAL"
+                                        }
+                                    },
+                                    "summary": "Company Example"
+                                }
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PatchedCompanyRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PatchedCompanyRequest"
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "jwtAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Company"
+                                },
+                                "examples": {
+                                    "CompanyExample": {
+                                        "value": {
+                                            "name": "Empresa Ejemplo S.L.",
+                                            "party": {
+                                                "code": "C001",
+                                                "first_name": "",
+                                                "last_name": "",
+                                                "document_type": "CIF",
+                                                "document_number": "B12345678",
+                                                "date_of_birth": null,
+                                                "place_of_birth": "",
+                                                "nationality": "ES",
+                                                "gender": "",
+                                                "marital_status": "",
+                                                "type": "COMPANY",
+                                                "origin": "INTERNAL"
+                                            }
+                                        },
+                                        "summary": "Company Example"
+                                    }
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            },
+            "delete": {
+                "operationId": "companies_destroy",
+                "description": "Elimina una empresa del sistema",
+                "summary": "Eliminar empresa",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "description": "A unique integer value identifying this company.",
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "companies"
+                ],
+                "security": [
+                    {
+                        "jwtAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No response body"
+                    }
+                }
+            }
+        },
+        "/api/companies/{id}/party_details/": {
+            "get": {
+                "operationId": "companies_party_details_retrieve",
+                "description": "Obtiene la información detallada del Party asociado a una empresa específica",
+                "summary": "Obtener detalles del Party de la empresa",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "description": "A unique integer value identifying this company.",
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "companies"
+                ],
+                "security": [
+                    {
+                        "jwtAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Company"
+                                },
+                                "examples": {
+                                    "CompanyExample": {
+                                        "value": {
+                                            "name": "Empresa Ejemplo S.L.",
+                                            "party": {
+                                                "code": "C001",
+                                                "first_name": "",
+                                                "last_name": "",
+                                                "document_type": "CIF",
+                                                "document_number": "B12345678",
+                                                "date_of_birth": null,
+                                                "place_of_birth": "",
+                                                "nationality": "ES",
+                                                "gender": "",
+                                                "marital_status": "",
+                                                "type": "COMPANY",
+                                                "origin": "INTERNAL"
+                                            }
+                                        },
+                                        "summary": "Company Example"
+                                    }
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/parties/": {
+            "get": {
+                "operationId": "parties_list",
+                "description": "Obtiene una lista paginada de todas las personas físicas (Parties)",
+                "summary": "Listar personas físicas",
+                "tags": [
+                    "parties"
+                ],
+                "security": [
+                    {
+                        "jwtAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/Party"
+                                    }
+                                },
+                                "examples": {
+                                    "PartyExample": {
+                                        "value": [
+                                            {
+                                                "code": "P001",
+                                                "first_name": "Juan",
+                                                "last_name": "Pérez",
+                                                "document_type": "DNI",
+                                                "document_number": "12345678",
+                                                "date_of_birth": "1990-01-01",
+                                                "place_of_birth": "Madrid",
+                                                "nationality": "ES",
+                                                "gender": "M",
+                                                "marital_status": "SINGLE",
+                                                "type": "INDIVIDUAL",
+                                                "origin": "INTERNAL"
+                                            }
+                                        ],
+                                        "summary": "Party Example"
+                                    }
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            },
+            "post": {
+                "operationId": "parties_create",
+                "description": "Crea una nueva persona física en el sistema",
+                "summary": "Crear persona física",
+                "tags": [
+                    "parties"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PartyRequest"
+                            },
+                            "examples": {
+                                "PartyExample": {
+                                    "value": {
+                                        "code": "P001",
+                                        "first_name": "Juan",
+                                        "last_name": "Pérez",
+                                        "document_type": "DNI",
+                                        "document_number": "12345678",
+                                        "date_of_birth": "1990-01-01",
+                                        "place_of_birth": "Madrid",
+                                        "nationality": "ES",
+                                        "gender": "M",
+                                        "marital_status": "SINGLE",
+                                        "type": "INDIVIDUAL",
+                                        "origin": "INTERNAL"
+                                    },
+                                    "summary": "Party Example"
+                                }
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PartyRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PartyRequest"
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "jwtAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "201": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Party"
+                                },
+                                "examples": {
+                                    "PartyExample": {
+                                        "value": {
+                                            "code": "P001",
+                                            "first_name": "Juan",
+                                            "last_name": "Pérez",
+                                            "document_type": "DNI",
+                                            "document_number": "12345678",
+                                            "date_of_birth": "1990-01-01",
+                                            "place_of_birth": "Madrid",
+                                            "nationality": "ES",
+                                            "gender": "M",
+                                            "marital_status": "SINGLE",
+                                            "type": "INDIVIDUAL",
+                                            "origin": "INTERNAL"
+                                        },
+                                        "summary": "Party Example"
+                                    }
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/parties/{id}/": {
+            "get": {
+                "operationId": "parties_retrieve",
+                "description": "Obtiene los detalles de una persona física específica por su ID",
+                "summary": "Obtener persona física",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "description": "A unique integer value identifying this party.",
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "parties"
+                ],
+                "security": [
+                    {
+                        "jwtAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Party"
+                                },
+                                "examples": {
+                                    "PartyExample": {
+                                        "value": {
+                                            "code": "P001",
+                                            "first_name": "Juan",
+                                            "last_name": "Pérez",
+                                            "document_type": "DNI",
+                                            "document_number": "12345678",
+                                            "date_of_birth": "1990-01-01",
+                                            "place_of_birth": "Madrid",
+                                            "nationality": "ES",
+                                            "gender": "M",
+                                            "marital_status": "SINGLE",
+                                            "type": "INDIVIDUAL",
+                                            "origin": "INTERNAL"
+                                        },
+                                        "summary": "Party Example"
+                                    }
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            },
+            "put": {
+                "operationId": "parties_update",
+                "description": "Actualiza completamente la información de una persona física",
+                "summary": "Actualizar persona física",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "description": "A unique integer value identifying this party.",
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "parties"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PartyRequest"
+                            },
+                            "examples": {
+                                "PartyExample": {
+                                    "value": {
+                                        "code": "P001",
+                                        "first_name": "Juan",
+                                        "last_name": "Pérez",
+                                        "document_type": "DNI",
+                                        "document_number": "12345678",
+                                        "date_of_birth": "1990-01-01",
+                                        "place_of_birth": "Madrid",
+                                        "nationality": "ES",
+                                        "gender": "M",
+                                        "marital_status": "SINGLE",
+                                        "type": "INDIVIDUAL",
+                                        "origin": "INTERNAL"
+                                    },
+                                    "summary": "Party Example"
+                                }
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PartyRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PartyRequest"
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "jwtAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Party"
+                                },
+                                "examples": {
+                                    "PartyExample": {
+                                        "value": {
+                                            "code": "P001",
+                                            "first_name": "Juan",
+                                            "last_name": "Pérez",
+                                            "document_type": "DNI",
+                                            "document_number": "12345678",
+                                            "date_of_birth": "1990-01-01",
+                                            "place_of_birth": "Madrid",
+                                            "nationality": "ES",
+                                            "gender": "M",
+                                            "marital_status": "SINGLE",
+                                            "type": "INDIVIDUAL",
+                                            "origin": "INTERNAL"
+                                        },
+                                        "summary": "Party Example"
+                                    }
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            },
+            "patch": {
+                "operationId": "parties_partial_update",
+                "description": "Actualiza parcialmente la información de una persona física",
+                "summary": "Actualizar persona física parcialmente",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "description": "A unique integer value identifying this party.",
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "parties"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PatchedPartyRequest"
+                            },
+                            "examples": {
+                                "PartyExample": {
+                                    "value": {
+                                        "code": "P001",
+                                        "first_name": "Juan",
+                                        "last_name": "Pérez",
+                                        "document_type": "DNI",
+                                        "document_number": "12345678",
+                                        "date_of_birth": "1990-01-01",
+                                        "place_of_birth": "Madrid",
+                                        "nationality": "ES",
+                                        "gender": "M",
+                                        "marital_status": "SINGLE",
+                                        "type": "INDIVIDUAL",
+                                        "origin": "INTERNAL"
+                                    },
+                                    "summary": "Party Example"
+                                }
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PatchedPartyRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PatchedPartyRequest"
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "jwtAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Party"
+                                },
+                                "examples": {
+                                    "PartyExample": {
+                                        "value": {
+                                            "code": "P001",
+                                            "first_name": "Juan",
+                                            "last_name": "Pérez",
+                                            "document_type": "DNI",
+                                            "document_number": "12345678",
+                                            "date_of_birth": "1990-01-01",
+                                            "place_of_birth": "Madrid",
+                                            "nationality": "ES",
+                                            "gender": "M",
+                                            "marital_status": "SINGLE",
+                                            "type": "INDIVIDUAL",
+                                            "origin": "INTERNAL"
+                                        },
+                                        "summary": "Party Example"
+                                    }
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            },
+            "delete": {
+                "operationId": "parties_destroy",
+                "description": "Elimina una persona física del sistema",
+                "summary": "Eliminar persona física",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "description": "A unique integer value identifying this party.",
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "parties"
+                ],
+                "security": [
+                    {
+                        "jwtAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No response body"
+                    }
+                }
+            }
+        },
+        "/api/users/": {
+            "get": {
+                "operationId": "users_list",
+                "description": "Obtiene una lista paginada de todos los usuarios del sistema",
+                "summary": "Listar usuarios",
+                "tags": [
+                    "users"
+                ],
+                "security": [
+                    {
+                        "jwtAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/User"
+                                    }
+                                },
+                                "examples": {
+                                    "UserExample": {
+                                        "value": [
+                                            {
+                                                "username": "usuario_ejemplo",
+                                                "email": "usuario@ejemplo.com",
+                                                "first_name": "Usuario",
+                                                "last_name": "Ejemplo",
+                                                "is_active": true,
+                                                "is_staff": false
+                                            }
+                                        ],
+                                        "summary": "User Example"
+                                    }
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            },
+            "post": {
+                "operationId": "users_create",
+                "description": "Crea un nuevo usuario en el sistema",
+                "summary": "Crear usuario",
+                "tags": [
+                    "users"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/UserRequest"
+                            },
+                            "examples": {
+                                "UserExample": {
+                                    "value": {
+                                        "username": "usuario_ejemplo",
+                                        "email": "usuario@ejemplo.com",
+                                        "first_name": "Usuario",
+                                        "last_name": "Ejemplo",
+                                        "is_active": true,
+                                        "is_staff": false
+                                    },
+                                    "summary": "User Example"
+                                }
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/UserRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/UserRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "jwtAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "201": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/User"
+                                },
+                                "examples": {
+                                    "UserExample": {
+                                        "value": {
+                                            "username": "usuario_ejemplo",
+                                            "email": "usuario@ejemplo.com",
+                                            "first_name": "Usuario",
+                                            "last_name": "Ejemplo",
+                                            "is_active": true,
+                                            "is_staff": false
+                                        },
+                                        "summary": "User Example"
+                                    }
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/users/{id}/": {
+            "get": {
+                "operationId": "users_retrieve",
+                "description": "Obtiene los detalles de un usuario específico por su ID",
+                "summary": "Obtener usuario",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "description": "A unique integer value identifying this user.",
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "users"
+                ],
+                "security": [
+                    {
+                        "jwtAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/User"
+                                },
+                                "examples": {
+                                    "UserExample": {
+                                        "value": {
+                                            "username": "usuario_ejemplo",
+                                            "email": "usuario@ejemplo.com",
+                                            "first_name": "Usuario",
+                                            "last_name": "Ejemplo",
+                                            "is_active": true,
+                                            "is_staff": false
+                                        },
+                                        "summary": "User Example"
+                                    }
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            },
+            "put": {
+                "operationId": "users_update",
+                "description": "Actualiza completamente la información de un usuario",
+                "summary": "Actualizar usuario",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "description": "A unique integer value identifying this user.",
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "users"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/UserRequest"
+                            },
+                            "examples": {
+                                "UserExample": {
+                                    "value": {
+                                        "username": "usuario_ejemplo",
+                                        "email": "usuario@ejemplo.com",
+                                        "first_name": "Usuario",
+                                        "last_name": "Ejemplo",
+                                        "is_active": true,
+                                        "is_staff": false
+                                    },
+                                    "summary": "User Example"
+                                }
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/UserRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/UserRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "jwtAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/User"
+                                },
+                                "examples": {
+                                    "UserExample": {
+                                        "value": {
+                                            "username": "usuario_ejemplo",
+                                            "email": "usuario@ejemplo.com",
+                                            "first_name": "Usuario",
+                                            "last_name": "Ejemplo",
+                                            "is_active": true,
+                                            "is_staff": false
+                                        },
+                                        "summary": "User Example"
+                                    }
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            },
+            "patch": {
+                "operationId": "users_partial_update",
+                "description": "Actualiza parcialmente la información de un usuario",
+                "summary": "Actualizar usuario parcialmente",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "description": "A unique integer value identifying this user.",
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "users"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PatchedUserRequest"
+                            },
+                            "examples": {
+                                "UserExample": {
+                                    "value": {
+                                        "username": "usuario_ejemplo",
+                                        "email": "usuario@ejemplo.com",
+                                        "first_name": "Usuario",
+                                        "last_name": "Ejemplo",
+                                        "is_active": true,
+                                        "is_staff": false
+                                    },
+                                    "summary": "User Example"
+                                }
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PatchedUserRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PatchedUserRequest"
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "jwtAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/User"
+                                },
+                                "examples": {
+                                    "UserExample": {
+                                        "value": {
+                                            "username": "usuario_ejemplo",
+                                            "email": "usuario@ejemplo.com",
+                                            "first_name": "Usuario",
+                                            "last_name": "Ejemplo",
+                                            "is_active": true,
+                                            "is_staff": false
+                                        },
+                                        "summary": "User Example"
+                                    }
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            },
+            "delete": {
+                "operationId": "users_destroy",
+                "description": "Elimina un usuario del sistema",
+                "summary": "Eliminar usuario",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "description": "A unique integer value identifying this user.",
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "users"
+                ],
+                "security": [
+                    {
+                        "jwtAuth": []
+                    },
+                    {
+                        "tokenAuth": []
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No response body"
+                    }
+                }
+            }
+        }
+    },
+    "components": {
+        "schemas": {
+            "Address": {
+                "type": "object",
+                "description": "Serializer para gestionar direcciones.\n\nPermite crear, actualizar y consultar información de direcciones\nincluyendo datos de ubicación y tipo de dirección.",
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "readOnly": true
+                    },
+                    "address_type": {
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/AddressTypeEnum"
+                            }
+                        ],
+                        "description": "Tipo de dirección (HOME, WORK, OTHER)\n\n* `home` - Casa\n* `work` - Trabajo\n* `billing` - Envíos"
+                    },
+                    "description": {
+                        "type": "string"
+                    },
+                    "city": {
+                        "type": "string",
+                        "description": "Ciudad",
+                        "maxLength": 50
+                    },
+                    "zip_code": {
+                        "type": "string",
+                        "maxLength": 10
+                    },
+                    "country": {
+                        "type": "integer",
+                        "nullable": true,
+                        "description": "País (código ISO)"
+                    },
+                    "state": {
+                        "type": "integer",
+                        "nullable": true,
+                        "description": "Estado o provincia"
+                    },
+                    "party": {
+                        "type": "integer"
+                    }
+                },
+                "required": [
+                    "id",
+                    "party"
+                ]
+            },
+            "AddressRequest": {
+                "type": "object",
+                "description": "Serializer para gestionar direcciones.\n\nPermite crear, actualizar y consultar información de direcciones\nincluyendo datos de ubicación y tipo de dirección.",
+                "properties": {
+                    "address_type": {
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/AddressTypeEnum"
+                            }
+                        ],
+                        "description": "Tipo de dirección (HOME, WORK, OTHER)\n\n* `home` - Casa\n* `work` - Trabajo\n* `billing` - Envíos"
+                    },
+                    "description": {
+                        "type": "string"
+                    },
+                    "city": {
+                        "type": "string",
+                        "description": "Ciudad",
+                        "maxLength": 50
+                    },
+                    "zip_code": {
+                        "type": "string",
+                        "maxLength": 10
+                    },
+                    "country": {
+                        "type": "integer",
+                        "nullable": true,
+                        "description": "País (código ISO)"
+                    },
+                    "state": {
+                        "type": "integer",
+                        "nullable": true,
+                        "description": "Estado o provincia"
+                    },
+                    "party": {
+                        "type": "integer"
+                    }
+                },
+                "required": [
+                    "party"
+                ]
+            },
+            "AddressTypeEnum": {
+                "enum": [
+                    "home",
+                    "work",
+                    "billing"
+                ],
+                "type": "string",
+                "description": "* `home` - Casa\n* `work` - Trabajo\n* `billing` - Envíos"
+            },
+            "Attribute": {
+                "type": "object",
+                "description": "Serializer para gestionar atributos dinámicos.\n\nPermite crear, actualizar y consultar atributos personalizados\nque pueden ser asociados a diferentes entidades del sistema.",
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "readOnly": true
+                    },
+                    "type": {
+                        "$ref": "#/components/schemas/TypeEnum"
+                    },
+                    "name": {
+                        "type": "string",
+                        "description": "Nombre del atributo",
+                        "maxLength": 100
+                    },
+                    "value": {
+                        "type": "string",
+                        "description": "Valor del atributo",
+                        "maxLength": 100
+                    },
+                    "party": {
+                        "type": "integer"
+                    }
+                },
+                "required": [
+                    "id",
+                    "name",
+                    "party",
+                    "type",
+                    "value"
+                ]
+            },
+            "AttributeRequest": {
+                "type": "object",
+                "description": "Serializer para gestionar atributos dinámicos.\n\nPermite crear, actualizar y consultar atributos personalizados\nque pueden ser asociados a diferentes entidades del sistema.",
+                "properties": {
+                    "type": {
+                        "$ref": "#/components/schemas/TypeEnum"
+                    },
+                    "name": {
+                        "type": "string",
+                        "minLength": 1,
+                        "description": "Nombre del atributo",
+                        "maxLength": 100
+                    },
+                    "value": {
+                        "type": "string",
+                        "minLength": 1,
+                        "description": "Valor del atributo",
+                        "maxLength": 100
+                    },
+                    "party": {
+                        "type": "integer"
+                    }
+                },
+                "required": [
+                    "name",
+                    "party",
+                    "type",
+                    "value"
+                ]
+            },
+            "BlankEnum": {
+                "enum": [
+                    ""
+                ]
+            },
+            "Company": {
+                "type": "object",
+                "description": "Serializer para gestionar empresas.\n\nPermite crear y actualizar empresas junto con su información de Party asociada.\nLas empresas tienen una relación con Party que contiene la información legal.",
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "readOnly": true
+                    },
+                    "name": {
+                        "type": "string",
+                        "description": "Nombre de la empresa",
+                        "maxLength": 255
+                    },
+                    "party": {
+                        "$ref": "#/components/schemas/Party"
+                    }
+                },
+                "required": [
+                    "id",
+                    "name",
+                    "party"
+                ]
+            },
+            "CompanyList": {
+                "type": "object",
+                "description": "Serializer para listar empresas (solo lectura).\n\nVersión simplificada del CompanySerializer utilizada para operaciones de listado\nque incluye la información básica de la empresa y su Party asociado.",
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "readOnly": true
+                    },
+                    "name": {
+                        "type": "string",
+                        "maxLength": 255
+                    },
+                    "party": {
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/Party"
+                            }
+                        ],
+                        "readOnly": true
+                    }
+                },
+                "required": [
+                    "id",
+                    "name",
+                    "party"
+                ]
+            },
+            "CompanyRequest": {
+                "type": "object",
+                "description": "Serializer para gestionar empresas.\n\nPermite crear y actualizar empresas junto con su información de Party asociada.\nLas empresas tienen una relación con Party que contiene la información legal.",
+                "properties": {
+                    "name": {
+                        "type": "string",
+                        "minLength": 1,
+                        "description": "Nombre de la empresa",
+                        "maxLength": 255
+                    },
+                    "party": {
+                        "$ref": "#/components/schemas/PartyRequest"
+                    }
+                },
+                "required": [
+                    "name",
+                    "party"
+                ]
+            },
+            "DocumentTypeEnum": {
+                "enum": [
+                    "passport",
+                    "dni",
+                    "ci",
+                    "ruc",
+                    "other"
+                ],
+                "type": "string",
+                "description": "* `passport` - Pasaporte\n* `dni` - DNI\n* `ci` - Cédula de Identidad\n* `ruc` - RUC\n* `other` - Otro"
+            },
+            "LoginRequest": {
+                "type": "object",
+                "description": "Serializer para autenticación de usuarios.\n\nPermite a los usuarios autenticarse con username/email y contraseña,\nretornando tokens JWT para acceso a la API.",
+                "properties": {
+                    "username": {
+                        "type": "string",
+                        "minLength": 1,
+                        "description": "Nombre de usuario o email del usuario",
+                        "maxLength": 150
+                    },
+                    "password": {
+                        "type": "string",
+                        "writeOnly": true,
+                        "minLength": 1,
+                        "description": "Contraseña del usuario",
+                        "maxLength": 128
+                    }
+                },
+                "required": [
+                    "password",
+                    "username"
+                ]
+            },
+            "Party": {
+                "type": "object",
+                "description": "Serializer para gestionar entidades de tipo Party (personas físicas).\n\nPermite crear, actualizar y consultar información de personas físicas\nincluyendo datos personales, documentos de identidad y información demográfica.",
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "readOnly": true
+                    },
+                    "code": {
+                        "type": "string",
+                        "description": "Código único identificador de la persona",
+                        "maxLength": 50
+                    },
+                    "first_name": {
+                        "type": "string",
+                        "nullable": true,
+                        "description": "Nombre de la persona",
+                        "maxLength": 255
+                    },
+                    "last_name": {
+                        "type": "string",
+                        "nullable": true,
+                        "description": "Apellidos de la persona",
+                        "maxLength": 255
+                    },
+                    "document_type": {
+                        "description": "Tipo de documento de identidad (DNI, PASSPORT, etc.)\n\n* `passport` - Pasaporte\n* `dni` - DNI\n* `ci` - Cédula de Identidad\n* `ruc` - RUC\n* `other` - Otro",
+                        "oneOf": [
+                            {
+                                "$ref": "#/components/schemas/DocumentTypeEnum"
+                            },
+                            {
+                                "$ref": "#/components/schemas/BlankEnum"
+                            }
+                        ]
+                    },
+                    "document_number": {
+                        "type": "string",
+                        "description": "Número del documento de identidad",
+                        "maxLength": 50
+                    },
+                    "date_of_birth": {
+                        "type": "string",
+                        "format": "date",
+                        "nullable": true,
+                        "description": "Fecha de nacimiento en formato YYYY-MM-DD"
+                    },
+                    "place_of_birth": {
+                        "type": "string",
+                        "description": "Lugar de nacimiento",
+                        "maxLength": 255
+                    },
+                    "nationality": {
+                        "type": "string",
+                        "description": "Nacionalidad (código ISO de país)",
+                        "maxLength": 100
+                    },
+                    "gender": {
+                        "type": "string",
+                        "description": "Género (M: Masculino, F: Femenino, O: Otro)",
+                        "maxLength": 20
+                    },
+                    "marital_status": {
+                        "type": "string",
+                        "description": "Estado civil",
+                        "maxLength": 50
+                    },
+                    "type": {
+                        "type": "string",
+                        "description": "Tipo de entidad (INDIVIDUAL, COMPANY)",
+                        "maxLength": 50
+                    },
+                    "origin": {
+                        "type": "string",
+                        "description": "Origen de los datos (INTERNAL, EXTERNAL)",
+                        "maxLength": 100
+                    }
+                },
+                "required": [
+                    "id"
+                ]
+            },
+            "PartyRequest": {
+                "type": "object",
+                "description": "Serializer para gestionar entidades de tipo Party (personas físicas).\n\nPermite crear, actualizar y consultar información de personas físicas\nincluyendo datos personales, documentos de identidad y información demográfica.",
+                "properties": {
+                    "code": {
+                        "type": "string",
+                        "description": "Código único identificador de la persona",
+                        "maxLength": 50
+                    },
+                    "first_name": {
+                        "type": "string",
+                        "nullable": true,
+                        "description": "Nombre de la persona",
+                        "maxLength": 255
+                    },
+                    "last_name": {
+                        "type": "string",
+                        "nullable": true,
+                        "description": "Apellidos de la persona",
+                        "maxLength": 255
+                    },
+                    "document_type": {
+                        "description": "Tipo de documento de identidad (DNI, PASSPORT, etc.)\n\n* `passport` - Pasaporte\n* `dni` - DNI\n* `ci` - Cédula de Identidad\n* `ruc` - RUC\n* `other` - Otro",
+                        "oneOf": [
+                            {
+                                "$ref": "#/components/schemas/DocumentTypeEnum"
+                            },
+                            {
+                                "$ref": "#/components/schemas/BlankEnum"
+                            }
+                        ]
+                    },
+                    "document_number": {
+                        "type": "string",
+                        "description": "Número del documento de identidad",
+                        "maxLength": 50
+                    },
+                    "date_of_birth": {
+                        "type": "string",
+                        "format": "date",
+                        "nullable": true,
+                        "description": "Fecha de nacimiento en formato YYYY-MM-DD"
+                    },
+                    "place_of_birth": {
+                        "type": "string",
+                        "description": "Lugar de nacimiento",
+                        "maxLength": 255
+                    },
+                    "nationality": {
+                        "type": "string",
+                        "description": "Nacionalidad (código ISO de país)",
+                        "maxLength": 100
+                    },
+                    "gender": {
+                        "type": "string",
+                        "description": "Género (M: Masculino, F: Femenino, O: Otro)",
+                        "maxLength": 20
+                    },
+                    "marital_status": {
+                        "type": "string",
+                        "description": "Estado civil",
+                        "maxLength": 50
+                    },
+                    "type": {
+                        "type": "string",
+                        "description": "Tipo de entidad (INDIVIDUAL, COMPANY)",
+                        "maxLength": 50
+                    },
+                    "origin": {
+                        "type": "string",
+                        "description": "Origen de los datos (INTERNAL, EXTERNAL)",
+                        "maxLength": 100
+                    }
+                }
+            },
+            "PasswordChangeRequest": {
+                "type": "object",
+                "description": "Serializer para cambio de contraseña.\n\nPermite a los usuarios autenticados cambiar su contraseña\nproporcionando la contraseña actual y la nueva.",
+                "properties": {
+                    "old_password": {
+                        "type": "string",
+                        "minLength": 1,
+                        "description": "Contraseña actual del usuario"
+                    },
+                    "new_password": {
+                        "type": "string",
+                        "minLength": 1,
+                        "description": "Nueva contraseña (debe cumplir con las políticas de seguridad)"
+                    },
+                    "new_password2": {
+                        "type": "string",
+                        "minLength": 1,
+                        "description": "Confirmación de la nueva contraseña"
+                    }
+                },
+                "required": [
+                    "new_password",
+                    "new_password2",
+                    "old_password"
+                ]
+            },
+            "PatchedAddressRequest": {
+                "type": "object",
+                "description": "Serializer para gestionar direcciones.\n\nPermite crear, actualizar y consultar información de direcciones\nincluyendo datos de ubicación y tipo de dirección.",
+                "properties": {
+                    "address_type": {
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/AddressTypeEnum"
+                            }
+                        ],
+                        "description": "Tipo de dirección (HOME, WORK, OTHER)\n\n* `home` - Casa\n* `work` - Trabajo\n* `billing` - Envíos"
+                    },
+                    "description": {
+                        "type": "string"
+                    },
+                    "city": {
+                        "type": "string",
+                        "description": "Ciudad",
+                        "maxLength": 50
+                    },
+                    "zip_code": {
+                        "type": "string",
+                        "maxLength": 10
+                    },
+                    "country": {
+                        "type": "integer",
+                        "nullable": true,
+                        "description": "País (código ISO)"
+                    },
+                    "state": {
+                        "type": "integer",
+                        "nullable": true,
+                        "description": "Estado o provincia"
+                    },
+                    "party": {
+                        "type": "integer"
+                    }
+                }
+            },
+            "PatchedAttributeRequest": {
+                "type": "object",
+                "description": "Serializer para gestionar atributos dinámicos.\n\nPermite crear, actualizar y consultar atributos personalizados\nque pueden ser asociados a diferentes entidades del sistema.",
+                "properties": {
+                    "type": {
+                        "$ref": "#/components/schemas/TypeEnum"
+                    },
+                    "name": {
+                        "type": "string",
+                        "minLength": 1,
+                        "description": "Nombre del atributo",
+                        "maxLength": 100
+                    },
+                    "value": {
+                        "type": "string",
+                        "minLength": 1,
+                        "description": "Valor del atributo",
+                        "maxLength": 100
+                    },
+                    "party": {
+                        "type": "integer"
+                    }
+                }
+            },
+            "PatchedCompanyRequest": {
+                "type": "object",
+                "description": "Serializer para gestionar empresas.\n\nPermite crear y actualizar empresas junto con su información de Party asociada.\nLas empresas tienen una relación con Party que contiene la información legal.",
+                "properties": {
+                    "name": {
+                        "type": "string",
+                        "minLength": 1,
+                        "description": "Nombre de la empresa",
+                        "maxLength": 255
+                    },
+                    "party": {
+                        "$ref": "#/components/schemas/PartyRequest"
+                    }
+                }
+            },
+            "PatchedPartyRequest": {
+                "type": "object",
+                "description": "Serializer para gestionar entidades de tipo Party (personas físicas).\n\nPermite crear, actualizar y consultar información de personas físicas\nincluyendo datos personales, documentos de identidad y información demográfica.",
+                "properties": {
+                    "code": {
+                        "type": "string",
+                        "description": "Código único identificador de la persona",
+                        "maxLength": 50
+                    },
+                    "first_name": {
+                        "type": "string",
+                        "nullable": true,
+                        "description": "Nombre de la persona",
+                        "maxLength": 255
+                    },
+                    "last_name": {
+                        "type": "string",
+                        "nullable": true,
+                        "description": "Apellidos de la persona",
+                        "maxLength": 255
+                    },
+                    "document_type": {
+                        "description": "Tipo de documento de identidad (DNI, PASSPORT, etc.)\n\n* `passport` - Pasaporte\n* `dni` - DNI\n* `ci` - Cédula de Identidad\n* `ruc` - RUC\n* `other` - Otro",
+                        "oneOf": [
+                            {
+                                "$ref": "#/components/schemas/DocumentTypeEnum"
+                            },
+                            {
+                                "$ref": "#/components/schemas/BlankEnum"
+                            }
+                        ]
+                    },
+                    "document_number": {
+                        "type": "string",
+                        "description": "Número del documento de identidad",
+                        "maxLength": 50
+                    },
+                    "date_of_birth": {
+                        "type": "string",
+                        "format": "date",
+                        "nullable": true,
+                        "description": "Fecha de nacimiento en formato YYYY-MM-DD"
+                    },
+                    "place_of_birth": {
+                        "type": "string",
+                        "description": "Lugar de nacimiento",
+                        "maxLength": 255
+                    },
+                    "nationality": {
+                        "type": "string",
+                        "description": "Nacionalidad (código ISO de país)",
+                        "maxLength": 100
+                    },
+                    "gender": {
+                        "type": "string",
+                        "description": "Género (M: Masculino, F: Femenino, O: Otro)",
+                        "maxLength": 20
+                    },
+                    "marital_status": {
+                        "type": "string",
+                        "description": "Estado civil",
+                        "maxLength": 50
+                    },
+                    "type": {
+                        "type": "string",
+                        "description": "Tipo de entidad (INDIVIDUAL, COMPANY)",
+                        "maxLength": 50
+                    },
+                    "origin": {
+                        "type": "string",
+                        "description": "Origen de los datos (INTERNAL, EXTERNAL)",
+                        "maxLength": 100
+                    }
+                }
+            },
+            "PatchedUserRequest": {
+                "type": "object",
+                "description": "Serializer para gestionar usuarios del sistema.\n\nPermite crear, actualizar y consultar información de usuarios incluyendo\ncredenciales, información personal y permisos del sistema.",
+                "properties": {
+                    "password": {
+                        "type": "string",
+                        "writeOnly": true,
+                        "minLength": 1,
+                        "description": "Contraseña del usuario (solo escritura)",
+                        "maxLength": 128
+                    },
+                    "last_login": {
+                        "type": "string",
+                        "format": "date-time",
+                        "nullable": true
+                    },
+                    "is_superuser": {
+                        "type": "boolean",
+                        "title": "Superuser status",
+                        "description": "Designates that this user has all permissions without explicitly assigning them."
+                    },
+                    "username": {
+                        "type": "string",
+                        "minLength": 1,
+                        "description": "Nombre de usuario único",
+                        "pattern": "^[\\w.@+-]+$",
+                        "maxLength": 150
+                    },
+                    "first_name": {
+                        "type": "string",
+                        "description": "Nombre del usuario",
+                        "maxLength": 150
+                    },
+                    "last_name": {
+                        "type": "string",
+                        "description": "Apellidos del usuario",
+                        "maxLength": 150
+                    },
+                    "email": {
+                        "type": "string",
+                        "format": "email",
+                        "title": "Email address",
+                        "description": "Correo electrónico del usuario",
+                        "maxLength": 254
+                    },
+                    "is_staff": {
+                        "type": "boolean",
+                        "title": "Staff status",
+                        "description": "Indica si el usuario es staff"
+                    },
+                    "is_active": {
+                        "type": "boolean",
+                        "title": "Active",
+                        "description": "Indica si el usuario está activo"
+                    },
+                    "party": {
+                        "type": "integer"
+                    },
+                    "company": {
+                        "type": "integer"
+                    },
+                    "groups": {
+                        "type": "array",
+                        "items": {
+                            "type": "integer"
+                        },
+                        "description": "The groups this user belongs to. A user will get all permissions granted to each of their groups."
+                    },
+                    "user_permissions": {
+                        "type": "array",
+                        "items": {
+                            "type": "integer"
+                        },
+                        "description": "Specific permissions for this user."
+                    }
+                }
+            },
+            "RefreshTokenRequest": {
+                "type": "object",
+                "description": "Serializer para renovar tokens JWT.\n\nPermite renovar el token de acceso usando el token de refresh.",
+                "properties": {
+                    "refresh": {
+                        "type": "string",
+                        "minLength": 1,
+                        "description": "Token de refresh para renovar el token de acceso"
+                    }
+                },
+                "required": [
+                    "refresh"
+                ]
+            },
+            "RegisterRequest": {
+                "type": "object",
+                "description": "Serializer para registro de nuevos usuarios.\n\nPermite crear nuevos usuarios con validación de contraseña\ny generación automática de tokens JWT.",
+                "properties": {
+                    "username": {
+                        "type": "string",
+                        "minLength": 1,
+                        "description": "Required. 150 characters or fewer. Letters, digits and @/./+/-/_ only.",
+                        "pattern": "^[\\w.@+-]+$",
+                        "maxLength": 150
+                    },
+                    "email": {
+                        "type": "string",
+                        "format": "email",
+                        "minLength": 1,
+                        "description": "Correo electrónico del usuario"
+                    },
+                    "password": {
+                        "type": "string",
+                        "writeOnly": true,
+                        "minLength": 1,
+                        "description": "Contraseña del usuario (debe cumplir con las políticas de seguridad)"
+                    },
+                    "password2": {
+                        "type": "string",
+                        "writeOnly": true,
+                        "minLength": 1,
+                        "description": "Confirmación de la contraseña"
+                    },
+                    "first_name": {
+                        "type": "string",
+                        "description": "Nombre del usuario",
+                        "maxLength": 150
+                    },
+                    "last_name": {
+                        "type": "string",
+                        "description": "Apellidos del usuario",
+                        "maxLength": 150
+                    },
+                    "is_active": {
+                        "type": "boolean",
+                        "default": true,
+                        "title": "Active",
+                        "description": "Indica si el usuario está activo"
+                    }
+                },
+                "required": [
+                    "email",
+                    "first_name",
+                    "last_name",
+                    "password",
+                    "password2",
+                    "username"
+                ]
+            },
+            "TypeEnum": {
+                "enum": [
+                    "mail",
+                    "phone",
+                    "link",
+                    "other"
+                ],
+                "type": "string",
+                "description": "* `mail` - Correo electrónico\n* `phone` - Teléfono\n* `link` - Enlace\n* `other` - Otro"
+            },
+            "User": {
+                "type": "object",
+                "description": "Serializer para gestionar usuarios del sistema.\n\nPermite crear, actualizar y consultar información de usuarios incluyendo\ncredenciales, información personal y permisos del sistema.",
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "readOnly": true
+                    },
+                    "last_login": {
+                        "type": "string",
+                        "format": "date-time",
+                        "nullable": true
+                    },
+                    "is_superuser": {
+                        "type": "boolean",
+                        "title": "Superuser status",
+                        "description": "Designates that this user has all permissions without explicitly assigning them."
+                    },
+                    "username": {
+                        "type": "string",
+                        "description": "Nombre de usuario único",
+                        "pattern": "^[\\w.@+-]+$",
+                        "maxLength": 150
+                    },
+                    "first_name": {
+                        "type": "string",
+                        "description": "Nombre del usuario",
+                        "maxLength": 150
+                    },
+                    "last_name": {
+                        "type": "string",
+                        "description": "Apellidos del usuario",
+                        "maxLength": 150
+                    },
+                    "email": {
+                        "type": "string",
+                        "format": "email",
+                        "title": "Email address",
+                        "description": "Correo electrónico del usuario",
+                        "maxLength": 254
+                    },
+                    "is_staff": {
+                        "type": "boolean",
+                        "title": "Staff status",
+                        "description": "Indica si el usuario es staff"
+                    },
+                    "is_active": {
+                        "type": "boolean",
+                        "title": "Active",
+                        "description": "Indica si el usuario está activo"
+                    },
+                    "date_joined": {
+                        "type": "string",
+                        "format": "date-time",
+                        "readOnly": true,
+                        "description": "Fecha de registro (solo lectura)"
+                    },
+                    "created_at": {
+                        "type": "string",
+                        "format": "date-time",
+                        "readOnly": true
+                    },
+                    "updated_at": {
+                        "type": "string",
+                        "format": "date-time",
+                        "readOnly": true
+                    },
+                    "party": {
+                        "type": "integer"
+                    },
+                    "company": {
+                        "type": "integer"
+                    },
+                    "groups": {
+                        "type": "array",
+                        "items": {
+                            "type": "integer"
+                        },
+                        "description": "The groups this user belongs to. A user will get all permissions granted to each of their groups."
+                    },
+                    "user_permissions": {
+                        "type": "array",
+                        "items": {
+                            "type": "integer"
+                        },
+                        "description": "Specific permissions for this user."
+                    }
+                },
+                "required": [
+                    "company",
+                    "created_at",
+                    "date_joined",
+                    "id",
+                    "party",
+                    "updated_at",
+                    "username"
+                ]
+            },
+            "UserProfile": {
+                "type": "object",
+                "description": "Serializer para perfil de usuario.\n\nPermite a los usuarios ver y actualizar su información de perfil\nsin incluir campos sensibles como contraseña.",
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "readOnly": true
+                    },
+                    "username": {
+                        "type": "string",
+                        "readOnly": true,
+                        "description": "Required. 150 characters or fewer. Letters, digits and @/./+/-/_ only."
+                    },
+                    "email": {
+                        "type": "string",
+                        "format": "email",
+                        "title": "Email address",
+                        "description": "Correo electrónico del usuario",
+                        "maxLength": 254
+                    },
+                    "first_name": {
+                        "type": "string",
+                        "description": "Nombre del usuario",
+                        "maxLength": 150
+                    },
+                    "last_name": {
+                        "type": "string",
+                        "description": "Apellidos del usuario",
+                        "maxLength": 150
+                    },
+                    "is_active": {
+                        "type": "boolean",
+                        "title": "Active",
+                        "description": "Indica si el usuario está activo"
+                    },
+                    "date_joined": {
+                        "type": "string",
+                        "format": "date-time",
+                        "readOnly": true,
+                        "description": "Fecha de registro (solo lectura)"
+                    },
+                    "last_login": {
+                        "type": "string",
+                        "format": "date-time",
+                        "readOnly": true,
+                        "nullable": true,
+                        "description": "Último acceso (solo lectura)"
+                    }
+                },
+                "required": [
+                    "date_joined",
+                    "id",
+                    "last_login",
+                    "username"
+                ]
+            },
+            "UserProfileRequest": {
+                "type": "object",
+                "description": "Serializer para perfil de usuario.\n\nPermite a los usuarios ver y actualizar su información de perfil\nsin incluir campos sensibles como contraseña.",
+                "properties": {
+                    "email": {
+                        "type": "string",
+                        "format": "email",
+                        "title": "Email address",
+                        "description": "Correo electrónico del usuario",
+                        "maxLength": 254
+                    },
+                    "first_name": {
+                        "type": "string",
+                        "description": "Nombre del usuario",
+                        "maxLength": 150
+                    },
+                    "last_name": {
+                        "type": "string",
+                        "description": "Apellidos del usuario",
+                        "maxLength": 150
+                    },
+                    "is_active": {
+                        "type": "boolean",
+                        "title": "Active",
+                        "description": "Indica si el usuario está activo"
+                    }
+                }
+            },
+            "UserRequest": {
+                "type": "object",
+                "description": "Serializer para gestionar usuarios del sistema.\n\nPermite crear, actualizar y consultar información de usuarios incluyendo\ncredenciales, información personal y permisos del sistema.",
+                "properties": {
+                    "password": {
+                        "type": "string",
+                        "writeOnly": true,
+                        "minLength": 1,
+                        "description": "Contraseña del usuario (solo escritura)",
+                        "maxLength": 128
+                    },
+                    "last_login": {
+                        "type": "string",
+                        "format": "date-time",
+                        "nullable": true
+                    },
+                    "is_superuser": {
+                        "type": "boolean",
+                        "title": "Superuser status",
+                        "description": "Designates that this user has all permissions without explicitly assigning them."
+                    },
+                    "username": {
+                        "type": "string",
+                        "minLength": 1,
+                        "description": "Nombre de usuario único",
+                        "pattern": "^[\\w.@+-]+$",
+                        "maxLength": 150
+                    },
+                    "first_name": {
+                        "type": "string",
+                        "description": "Nombre del usuario",
+                        "maxLength": 150
+                    },
+                    "last_name": {
+                        "type": "string",
+                        "description": "Apellidos del usuario",
+                        "maxLength": 150
+                    },
+                    "email": {
+                        "type": "string",
+                        "format": "email",
+                        "title": "Email address",
+                        "description": "Correo electrónico del usuario",
+                        "maxLength": 254
+                    },
+                    "is_staff": {
+                        "type": "boolean",
+                        "title": "Staff status",
+                        "description": "Indica si el usuario es staff"
+                    },
+                    "is_active": {
+                        "type": "boolean",
+                        "title": "Active",
+                        "description": "Indica si el usuario está activo"
+                    },
+                    "party": {
+                        "type": "integer"
+                    },
+                    "company": {
+                        "type": "integer"
+                    },
+                    "groups": {
+                        "type": "array",
+                        "items": {
+                            "type": "integer"
+                        },
+                        "description": "The groups this user belongs to. A user will get all permissions granted to each of their groups."
+                    },
+                    "user_permissions": {
+                        "type": "array",
+                        "items": {
+                            "type": "integer"
+                        },
+                        "description": "Specific permissions for this user."
+                    }
+                },
+                "required": [
+                    "company",
+                    "party",
+                    "password",
+                    "username"
+                ]
+            }
+        },
+        "securitySchemes": {
+            "jwtAuth": {
+                "type": "http",
+                "scheme": "bearer",
+                "bearerFormat": "JWT"
+            },
+            "tokenAuth": {
+                "type": "apiKey",
+                "in": "header",
+                "name": "Authorization",
+                "description": "Token-based authentication with required prefix \"Token\""
+            }
+        }
+    },
+    "tags": [
+        {
+            "name": "authentication",
+            "description": "Operaciones de autenticación y gestión de usuarios"
+        },
+        {
+            "name": "users",
+            "description": "Operaciones relacionadas con usuarios"
+        },
+        {
+            "name": "parties",
+            "description": "Operaciones relacionadas con personas físicas"
+        },
+        {
+            "name": "companies",
+            "description": "Operaciones relacionadas con empresas"
+        },
+        {
+            "name": "addresses",
+            "description": "Operaciones relacionadas con direcciones"
+        },
+        {
+            "name": "attributes",
+            "description": "Operaciones relacionadas con atributos"
+        }
+    ]
+}
